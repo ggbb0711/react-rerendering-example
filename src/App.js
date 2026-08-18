@@ -1,5 +1,6 @@
 import './App.css';
-import { memo, Profiler, useState } from 'react';
+import { Profiler, useState } from 'react';
+let exampleObj = {count:0}
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -8,13 +9,18 @@ function Counter() {
     <main>
       <BigCountNumber count={count} />
       <button
-        onClick={() => setCount(count + 1)}
+        onClick={() => {
+          setCount(count + 1)
+        }}
       >
         Increment
       </button>
+      <button onClick={()=>{exampleObj = {count: exampleObj.count+1}}}>
+        Click on me, I will change decoration prop but won't rerender it
+      </button>
 
       {/* 👇 This fella is new 👇 */}
-      <Decoration />
+      <Decoration exampleObj={exampleObj}/>
     </main>
   );
 }
@@ -28,11 +34,12 @@ function BigCountNumber({ count }) {
   );
 }
 
-const Decoration = (()=> {
+const Decoration = (({exampleObj})=> {
   console.log("I'm being rerender")
   return (
     <div className="decoration">
       ⛵️
+      <p>Example obj: {exampleObj.count}</p>
     </div>
   );
 })
